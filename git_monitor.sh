@@ -41,20 +41,9 @@ while true; do
         # Update hash immediately so we don't trigger again for the same commit
         LAST_HASH=$CURRENT_HASH
         
-        # Check if prompt file exists
-        if [ -f "$PROMPT_FILE" ]; then
-            echo "Reading prompt from $PROMPT_FILE..."
-            PROMPT_CONTENT=$(cat "$PROMPT_FILE")
-            
-            echo "Launching Codex with prompt..."
-            # Call codex with the prompt as an argument
-            # This matches the user's "Thinking" about using command line args
-            # Call codex in background
-            "$CODEX_CMD" --dangerously-bypass-approvals-and-sandbox exec "$PROMPT_CONTENT" >> codex_output.log 2>&1 &
-            echo "Codex launched in background (PID: $!). Output logged to codex_output.log"
-        else
-            echo "Error: Prompt file '$PROMPT_FILE' not found!"
-        fi
+            # Call the separate execution script in background
+            ./run_codex.sh >> codex_output.log 2>&1 &
+            echo "Codex execution triggered in background (PID: $!). Output logged to codex_output.log"
         echo "Resuming monitoring..."
     fi
 done
