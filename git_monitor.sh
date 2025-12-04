@@ -49,7 +49,7 @@ while true; do
             echo "Launching Codex with prompt..."
             # Call codex with the prompt as an argument
             # This matches the user's "Thinking" about using command line args
-            "$CODEX_CMD" "$PROMPT_CONTENT"
+            "$CODEX_CMD" --dangerously-bypass-approvals-and-sandbox "$PROMPT_CONTENT"
             
             echo "Codex execution completed."
         else
